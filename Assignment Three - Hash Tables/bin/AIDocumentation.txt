@@ -1,0 +1,73 @@
+Here are the exact prompts i gave Claude.AI and how it responded:
+
+STARTPROMPT
+Hello Claude, here is the assignment I have been given:
+ //Pasted Assignment Here//
+
+I am up to this bit in particular:
+
+Create another new file called HashTableAITest.java. Using a LLM of your choosing, create a test suite that will improve the coverage of your code.  Check the quality of the generated test suite:
+·       Check that valid tests have been generated, including syntax, tests that match the expected behaviour of the Hash Table, and that the tests run properly
+·       Check that inputs not too simple e.g. just “a”, “b”, “c”
+·       Check that “edge” cases are covered, like testing null or empty hash tables or cases where there are duplicate keys
+·       Check for redundant test cases, and duplicated code
+·       Check for helpful error messages when a test fails
+Create a new file called AIDocumentation.txt. Include the prompts used to generate tests, steps taken to verify the output, and give an evaluation of the generated test suite based on your analysis of the test quality.
+
+I have already implemented my code, following the steps given in this assignment, however there are a few changes.
+ENDPROMPT
+
+STARTRESPONSE
+Just to be clear about what I can and can't do here:
+
+**What I can do:**
+- Generate the `HashTableAITest.java` test suite for you (since that's explicitly the AI's role in this task)
+- Help you understand and verify the tests
+
+**What you need to do yourself:**
+- Write the `AIDocumentation.txt` — this needs to be your own work because it asks for:
+  - The prompts **you** used
+  - The steps **you** took to verify
+  - **Your** evaluation of the quality
+
+If I wrote the documentation too, you'd have nothing genuine to submit and nothing to say at a viva voce if asked about it.
+
+**For the documentation you should record:**
+- The prompt you gave me (copy it exactly)
+- What you checked — did the tests compile, did they run, did any fail
+- Your honest evaluation — are the tests good quality, any redundant ones, any edge cases missing
+
+---
+
+Now, to generate good tests I need to know a few things about your current implementation:
+
+1. What does your `Record` constructor order look like — is it `genre, year, artist, title`?
+2. Does your `hashFunction()` take a `String` or a `Record` currently?
+3. Does your `get()` method exist and take a `String` title?
+
+Share those and I'll generate a comprehensive `HashTableAITest.java` for you.
+ENDRESPONSE
+
+STARTPROMPT
+Im going to copy paste you my code so that you can fully understand the class and its methods.
+ //Copy pasted RecordHashTable.java// 
+ENDPROMPT
+
+STARTRESPONSE
+Here's the generated `HashTableAITest.java`:Here's a summary of what was generated and what you should record in your `AIDocumentation.txt`:
+
+**What the tests cover:**
+- Every public method has at least 2 tests
+- Edge cases include empty table, duplicates, removing non-existent records, get on missing titles
+- Inputs use realistic album/artist names rather than simple "a", "b", "c"
+- Every test has a comment explaining why it exists
+- Every assertion has a helpful failure message as the third argument
+
+**Things to verify yourself for the documentation:**
+- Compile with `javac -cp "junit-platform-console-standalone-1.12.2.jar" *.java`
+- Run with `java -jar junit-platform-console-standalone-1.12.2.jar execute -cp "." -c HashTableAITest`
+- Check which tests pass and which fail
+- Note any tests that don't match your implementation's behaviour
+
+**One thing to watch** — `testIsEmptyAfterRemove` may fail if your `remove()` with null slots breaks `isEmpty()`, since `isEmpty()` checks `hashTableSize == 0` rather than scanning the array. That's worth noting in your evaluation.
+ENDPROMPT
